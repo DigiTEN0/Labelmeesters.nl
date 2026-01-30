@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: 'DM Sans', sans-serif;
+
+  /* Custom Green Palette based on #468974 and #ecfdf5 */
+  --background: 0 0% 100%;
+  --foreground: 161 32% 20%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 161 32% 20%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 161 32% 20%;
+
+  /* #468974 */
+  --primary: 161 32% 41%;
+  --primary-foreground: 0 0% 100%;
+
+  /* #ecfdf5 */
+  --secondary: 152 68% 96%;
+  --secondary-foreground: 161 32% 41%;
+
+  --muted: 152 20% 96%;
+  --muted-foreground: 161 10% 45%;
+
+  --accent: 152 68% 96%;
+  --accent-foreground: 161 32% 41%;
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+
+  --border: 161 20% 90%;
+  --input: 161 20% 90%;
+  --ring: 161 32% 41%;
+
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-slate-50 text-foreground font-sans antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tight font-bold text-slate-900;
+  }
+}
+
+/* Custom scrollbar for service list */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--border));
+  border-radius: 20px;
+}

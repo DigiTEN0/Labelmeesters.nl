@@ -1,0 +1,291 @@
+# Complete Prompt voor Lovable - WordPress Adres Lookup & Diensten Selectie Plugin
+
+Hoi! Maak een complete WordPress plugin met een **4-staps proces** die ik kan downloaden en uploaden naar mijn WordPress website.
+
+## OVERZICHT VAN DE 4 STAPPEN:
+
+### **STAP 1: Adresgegevens Invoeren**
+Formulier waar gebruikers hun adres invullen (exact zoals de HTML die ik eerder uploadde)
+
+### **STAP 2: Adres Bevestiging** 
+Overzicht van gevonden adresgegevens
+
+### **STAP 3: Diensten Selecteren** (zie screenshot)
+Grid met diensten waar gebruikers kunnen selecteren
+
+### **STAP 4: Contactgegevens & Bevestiging**
+Formulier voor contactgegevens en offerte overzicht
+
+---
+
+## STAP 1: ADRESGEGEVENS INVOEREN
+
+**Design:** Kopieer exact het design van de HTML bestanden die ik eerder uploadde.
+
+**Formulier met:**
+- Postcode (verplicht, max 6 karakters, automatisch hoofdletters)
+- Huisnummer (verplicht)
+- Huisletter (optioneel)
+- Huisnummer toevoeging (optioneel)
+- Type woning (6 tegels): Studio, Appartement, Eengezinswoning, Vrijstaande Woning, Nieuwbouw, Bedrijfspand
+
+**Kleuren en styling:**
+- Groene kleur: #468974
+- Lichtgroene achtergrond: #ecfdf5
+- Font: DM Sans
+- Gebruik Lucide icons
+- Responsive design
+
+**Knoppen:**
+- "Zoek Adres" knop (groen)
+- "Ik Ben Zakelijke Klant - Vraag Custom Offerte Aan" knop (zwart)
+
+**API integratie:**
+- Gebruik PDOK BAG API: `https://api.pdok.nl/kadaster/bag/ogc/v2/features`
+- Volledig gratis, geen API key nodig
+- Haal op: straat, huisnummer, postcode, plaats, bouwjaar, oppervlakte, gebruiksfunctie
+
+**Na succesvol zoeken:** Ga automatisch naar Stap 2
+
+---
+
+## STAP 2: ADRES BEVESTIGING
+
+**Toon bovenaan in lichtgroene box:**
+```
+GESELECTEERD ADRES
+Admiraliteitslaan 980, 5224EX 's-Hertogenbosch
+```
+
+**Toon onderaan het volledige adresoverzicht** (zoals in stap 1):
+- Adres
+- Bouwjaar
+- Oppervlakte
+- Gebruiksfunctie
+- Type woning
+
+**Knoppen:**
+- "Volgende Stap" (groen) → Ga naar Stap 3
+
+---
+
+## STAP 3: DIENSTEN SELECTEREN
+
+**Header:**
+```
+Selecteer Diensten
+Kies de diensten die u nodig heeft voor uw adres
+```
+
+**Toon bovenaan:**
+```
+GESELECTEERD ADRES
+Admiraliteitslaan 980, 5224EX 's-Hertogenbosch
+```
+
+**Diensten Grid (2x4 layout met checkboxes):**
+
+Maak exacte kaarten zoals in de screenshot met deze 8 diensten:
+
+**Rij 1:**
+
+1. **Energielabel**
+   - Beschrijving: "Officieel energielabel voor verkoop, verhuur of oplevering"
+   - Prijs: €250,-
+   - Klein: "70m²"
+   - Checkbox rechtsboven
+
+2. **Puntentelling (los)**
+   - Beschrijving: "WWS-puntentelling inclusief BBMI rapportage"
+   - Prijs: €220,-
+   - Klein: "70m²"
+   - Checkbox rechtsboven
+
+3. **NEN 2580 Meetrapport**
+   - Beschrijving: "Oppervlakte-meting volgens NEN 2580, incl. 2D/3D plattegronden"
+   - Prijs: €200,-
+   - Klein: "70m²"
+   - Checkbox rechtsboven
+
+4. **Energielabel + Puntentelling**
+   - Beschrijving: "Energielabel gecombineerd met volledige WWS-puntentelling"
+   - Prijs: €400,-
+   - Klein: "70m²"
+   - Checkbox rechtsboven
+
+**Rij 2:**
+
+5. **BBMI Meetrapport**
+   - Beschrijving: "BBMI-meting incl. 2D/3D plattegronden voor labels en WWS"
+   - Prijs: €200,-
+   - Klein: "70m²"
+   - Checkbox rechtsboven
+
+6. **WWS Advies**
+   - Beschrijving: "Energielabel, BBMI en WWS-puntentelling met adviesrapport"
+   - Prijs: €600,-
+   - Klein: "70m²"
+   - Checkbox rechtsboven
+
+7. **WWSO Advies**
+   - Beschrijving: "WWS-puntentelling per kamer incl. energielabel en adviesrapport"
+   - Prijs: €600,-
+   - Klein: "70m²"
+   - Checkbox rechtsboven
+
+8. **Verduurzamingsadvies**
+   - Beschrijving: "Energielabel met maatwerkadvies richting Label A"
+   - Prijs: €600,-
+   - Klein: "70m²"
+   - Checkbox rechtsboven
+
+**Card styling:**
+- Witte achtergrond
+- Border
+- Hover effect
+- Checkbox rechtsboven
+- Titel groot en bold
+- Beschrijving klein grijs
+- Prijs groen en groot
+- "70m²" klein en grijs onderaan
+
+**Offerte Sidebar (rechts of onder de diensten):**
+```
+Uw Offerte
+Selecteer een dienst om uw offerte te zien
+
+Subtotaal (excl. BTW)     €0,-
+BTW (21%)                  €0,-
+─────────────────────────────
+Totaal incl. BTW          €0,-
+```
+
+**Live berekening:**
+- Als gebruiker dienst aanvinkt → bereken totaal
+- Update Subtotaal, BTW en Totaal automatisch
+- Toon geselecteerde diensten in de offerte
+
+**Knoppen:**
+- "Terug" (grijs, terug naar stap 2)
+- "Volgende Stap" (groen, alleen actief als minimaal 1 dienst geselecteerd) → Ga naar Stap 4
+
+---
+
+## STAP 4: CONTACTGEGEVENS & BEVESTIGING
+
+**Header:**
+```
+Contactgegevens
+Vul uw contactgegevens in om de aanvraag te voltooien
+```
+
+**Toon bovenaan:**
+```
+Geselecteerd Adres
+Admiraliteitslaan 980, 5224EX 's-Hertogenbosch
+```
+
+**Offerte Overzicht (sidebar of bovenaan):**
+```
+Uw Offerte
+NEN 2580 Meetrapport (70m²)
+
+Subtotaal (excl. BTW)     €200,-
+BTW (21%)                  €42,-
+─────────────────────────────
+Totaal incl. BTW          €242,-
+```
+
+**Contactgegevens Formulier:**
+
+```
+Contactgegevens
+Vul uw persoonlijke gegevens in
+
+Voornaam *
+[input veld]
+
+Achternaam *
+[input veld]
+
+E-mailadres *
+[input veld]
+
+Telefoonnummer *
+[input veld]
+
+PO Nummer (optioneel)
+[input veld]
+
+☐ Factuuradres wijkt af van objectadres
+
+[Als aangevinkt, toon extra velden:]
+Factuuradres - Straat
+Factuuradres - Huisnummer
+Factuuradres - Postcode
+Factuuradres - Plaats
+```
+
+**Algemene Voorwaarden:**
+```
+Algemene voorwaarden
+U dient akkoord te gaan voordat u de aanvraag kunt indienen
+
+☐ Ik heb de algemene voorwaarden gelezen en ga hiermee akkoord.
+```
+
+**Knoppen:**
+- "Vorige" (grijs, terug naar stap 3)
+- "Aanvraag Indienen" (groen, alleen actief als alle verplichte velden ingevuld + checkbox aangevinkt)
+
+---
+
+## WAT GEBEURT ER NA HET INDIENEN?
+
+**1. Sla alle gegevens op in WordPress database**
+
+Maak een custom post type: `nl_adres_aanvragen`
+
+Sla op:
+- Alle adresgegevens (stap 1)
+- Geselecteerde diensten (stap 3)
+- Alle contactgegevens (stap 4)
+- Offerte bedragen
+- Datum/tijd van aanvraag
+- Status: "Nieuw"
+
+**2. Verstuur e-mails**
+
+**E-mail naar klant:**
+```
+Onderwerp: Bevestiging aanvraag - [Dienst naam]
+
+Beste [Voornaam],
+
+Bedankt voor uw aanvraag!
+
+ADRESGEGEVENS:
+Admiraliteitslaan 980, 5224EX 's-Hertogenbosch
+
+GESELECTEERDE DIENSTEN:
+- NEN 2580 Meetrapport (70m²) - €200,-
+
+OFFERTE:
+Subtotaal (excl. BTW): €200,-
+BTW (21%): €42,-
+Totaal incl. BTW: €242,-
+
+We nemen zo spoedig mogelijk contact met u op.
+
+Met vriendelijke groet,
+Renewable Partners
+```
+
+**E-mail naar admin** (instelbaar e-mailadres in WordPress settings):
+```
+Onderwerp: Nieuwe aanvraag - [Postcode Huisnummer]
+
+Nieuwe aanvraag ontvangen:
+
+KLANTGEGEVENS:
+Naam: [Voor

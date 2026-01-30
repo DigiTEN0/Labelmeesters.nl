@@ -1,0 +1,134 @@
+import { AddressResult } from '@/types/address';
+
+interface BAGResponse {
+  _embedded?: {
+    adressen?: Array<{
+      openbareRuimteNaam: string;
+      huisnummer: number;
+      huisletter?: string;
+      huisnummertoevoeging?: string;
+      postcode: string;
+      woonplaatsNaam: string;
+      adresseerbaarObjectIdentificatie: string;
+    }>;
+  };
+}
+
+interface VerblijfsobjectResponse {
+  verblijfsobject?: {
+    gebruiksdoelen?: string[];
+    oppervlakte?: number;
+  };
+}
+
+interface PandResponse {
+  pand?: {
+    oorspronkelijkBouwjaar?: number;
+  };
+}
+
+// Mock API for demonstration - in production, this would call a real backend
+export async function lookupAddress(
+  postcode: string,
+  huisnummer: string,
+  huisletter?: string,
+  toevoeging?: string,
+  woningType?: string
+): Promise<AddressResult> {
+  // Simulate network delay
+  await new Promise(resolve => setTimeout(resolve, 1500));
+
+  // Clean postcode
+  const cleanPostcode = postcode.replace(/\s/g, '').toUpperCase();
+  
+  // For demo purposes, return mock data
+  // In a real implementation, you would call the BAG API here
+  const mockResults: Record<string, AddressResult> = {
+    '1234AB12': {
+      straat: 'Voorbeeldstraat',
+      huisnummer: '12',
+      postcode: '1234 AB',
+      plaats: 'Amsterdam',
+      bouwjaar: 1965,
+      oppervlakte: 85,
+      gebruiksfunctie: 'Woonfunctie',
+      woningType: woningType || 'Eengezinswoning',
+    },
+    '1017HV1': {
+      straat: 'Herengracht',
+      huisnummer: '1',
+      postcode: '1017 HV',
+      plaats: 'Amsterdam',
+      bouwjaar: 1680,
+      oppervlakte: 220,
+      gebruiksfunctie: 'Woonfunctie',
+      woningType: woningType || 'Appartement',
+    },
+    '1011DJ100': {
+      straat: 'Damrak',
+      huisnummer: '100',
+      postcode: '1011 DJ',
+      plaats: 'Amsterdam',
+      bouwjaar: 1920,
+      oppervlakte: 450,
+      gebruiksfunctie: 'Kantoor',
+      woningType: woningType || 'Bedrijfspand',
+    },
+  };
+
+  const key = `${cleanPostcode}${huisnummer}${huisletter || ''}${toevoeging || ''}`;
+  
+  // Check if we have a mock result
+  if (mockResults[key]) {
+    return mockResults[key];
+  }
+
+  // Generate a plausible result for any address
+  const randomBouwjaar = Math.floor(Math.random() * 100) + 1920;
+  const randomOppervlakte = Math.floor(Math.random() * 150) + 50;
+  
+  // Check if postcode looks valid (format: 1234AB)
+  const postcodeRegex = /^[1-9][0-9]{3}[A-Z]{2}$/;
+  if (!postcodeRegex.test(cleanPostcode)) {
+    throw new Error('Ongeldige postcode. Gebruik het formaat: 1234AB');
+  }
+
+  // Check if huisnummer is valid
+  if (!huisnummer || isNaN(parseInt(huisnummer))) {
+    throw new Error('Ongeldig huisnummer');
+  }
+
+  // Return a generated result
+  const straatNamen = [
+    'Hoofdstraat', 'Dorpsweg', 'Kerkstraat', 'Stationsweg', 
+    'Schoolstraat', 'Molenweg', 'Wilhelminastraat', 'Julianalaan'
+  ];
+  const plaatsNamen = [
+    'Amsterdam', 'Rotterdam', 'Den Haag', 'Utrecht', 
+    'Eindhoven', 'Tilburg', 'Groningen', 'Almere'
+  ];
+
+  return {
+    straat: straatNamen[Math.floor(Math.random() * straatNamen.length)],
+    huisnummer: `${huisnummer}${huisletter || ''}${toevoeging ? ` ${toevoeging}` : ''}`,
+    postcode: `${cleanPostcode.slice(0, 4)} ${cleanPostcode.slice(4)}`,
+    plaats: plaatsNamen[Math.floor(Math.random() * plaatsNamen.length)],
+    bouwjaar: randomBouwjaar,
+    oppervlakte: randomOppervlakte,
+    gebruiksfunctie: woningType === 'bedrijfspand' ? 'Kantoor' : 'Woonfunctie',
+    woningType: woningType || 'Onbekend',
+  };
+}
+
+// Helper function to format housing type label
+export function formatHousingType(type: string): string {
+  const labels: Record<string, string> = {
+    studio: 'Studio',
+    appartement: 'Appartement',
+    eengezinswoning: 'Eengezinswoning',
+    vrijstaand: 'Vrijstaande Woning',
+    nieuwbouw: 'Nieuwbouw',
+    bedrijfspand: 'Bedrijfspand',
+  };
+  return labels[type] || type;
+}

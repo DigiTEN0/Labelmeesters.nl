@@ -1,0 +1,99 @@
+Ik ga de juiste API endpoint structuur opzoeken.
+
+PDOK BAG API v2 nummeraanduidingen endpoint example request 2024
+PDOK BAG API OGC features nummeraanduidingen postcode huisnummer zoeken
+Fetched
+https://api.pdok.nl/kadaster/bag/ogc/v2
+Fetched
+https://api.pdok.nl/kadaster/bag/ogc/v2/api
+Ik zie het probleem! De API gebruikt /collections/adres/items in plaats van /features/nummeraanduidingen. Laat me de volledige API spec bekijken voor de juiste parameters.
+
+Read
+Read
+Read
+PDOK BAG OGC API collections adres items postcode huisnummer filter query parameter example
+Fetched
+https://api.pdok.nl/kadaster/bag/ogc/v2/collections/adres/items?limit=1
+Nu zie ik de juiste structuur! De API gebruikt /collections/adres/items met parameters zoals postcode en huisnummer. Laat me ook de verblijfsobject en pand endpoints bekijken en de API updaten.
+
+Fetched
+https://api.pdok.nl/kadaster/bag/ogc/v2/collections/adres/items?postcode=5224EX&huisnummer=98&limit=1
+Ik moet de queryable properties bekijken om te zien welke filters beschikbaar zijn.
+
+Fetched
+https://api.pdok.nl/kadaster/bag/ogc/v2/collections/adres/queryables
+BAG Kadaster API individuele bevragingen postcode huisnummer zoeken REST API 2024
+Fetched
+https://api.bag.kadaster.nl/lvbag/individuelebevragingen/v2/adressen?postcode=5224EX&huisnummer=98
+Nu begrijp ik het probleem! Er zijn twee verschillende BAG APIs:
+
+PDOK BAG OGC API (api.pdok.nl) - Gratis, maar heeft geen postcode/huisnummer filter
+Kadaster BAG Individuele Bevragingen (api.bag.kadaster.nl) - Heeft postcode/huisnummer lookup, maar vereist een API key
+Laat me de PDOK API dieper onderzoeken - misschien moet ik CQL filter gebruiken.
+
+PDOK BAG OGC API CQL filter postcode huisnummer adres example
+De PDOK Locatieserver! Dat is de juiste API voor gratis adres zoeken.
+
+Fetched
+https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?q=5224EX%2098
+PDOK locatieserver API adres zoeken postcode huisnummer free suggest example
+De PDOK Locatieserver is de oplossing! Het is gratis en werkt zonder API key. Laat me bekijken hoe ik preciezere resultaten kan krijgen:
+
+Fetched
+https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?fq=postcode:5224EX&fq=huisnummer:98
+Fetched
+https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?q=5224EX+98&fq=type:adres
+Ik zie dat de API 942 vindt ipv 98. Laat me de juiste filter syntax bekijken:
+
+Fetched
+https://github.com/PDOK/locatieserver/wiki/API-Locatieserver
+Read
+Nu begrijp ik het beter. Laat me kijken hoe ik verblijfsobject gegevens kan ophalen via de lookup service of via de BAG OGC API met het adresseerbaarobject_id:
+
+Read
+Fetched
+https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?q=5224EX%2098&fq=type:adres&rows=5
+Ik zie het - de "98" wordt als deel van de query gezien en matcht met "942". Ik moet de exacte postcode + huisnummer combinatie zoeken. Laat me een betere query proberen met AND:
+
+Fetched
+https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?q=postcode:5224EX%20AND%20huisnummer:98&fq=type:adres
+Hmm, het adres 5224EX 98 lijkt niet te bestaan. Laat me een bekend werkend adres testen en de API flow herzien:
+
+Fetched
+https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?q=postcode:1017HV%20AND%20huisnummer:1&fq=type:adres
+Fetched
+https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?q=1017HV%201&fq=type:adres&rows=3
+Ik zie het probleem - de vrije tekst zoekopdracht matcht niet exact. Laat me de fq filter parameter proberen voor exacte matches:
+
+Fetched
+https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?fq=type:adres&fq=postcode:1017HV&fq=huisnummer:321&rows=3
+Dit werkt! Nu moet ik verblijfsobject en pand gegevens ophalen met het adresseerbaarobject_id. Laat me de BAG OGC API testen om bouwjaar en oppervlakte te krijgen:
+
+Fetched
+https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items/0363010000703226
+De OGC API gebruikt een ander ID formaat. Laat me de hele collectie filteren:
+
+Fetched
+https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?adresseerbaarobject_identificatie=0363010000703226&limit=1
+Fetched
+https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/schema
+Fetched
+https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?identificatie=0363010000703226&limit=1
+Uitstekend! Dit werkt! Nu heb ik de volledige flow:
+
+PDOK Locatieserver (/free met fq=postcode:xxx&fq=huisnummer:yyy&fq=type:adres) → krijgt adresseerbaarobject_id
+BAG OGC verblijfsobject (?identificatie=xxx) → krijgt oppervlakte, gebruiksdoel, en pand.href
+BAG OGC pand → krijgt oorspronkelijkBouwjaar
+Laat me nu het pand ophalen en dan de API updaten:
+
+Fetched
+https://api.pdok.nl/kadaster/bag/ogc/v2/collections/pand/items/20633e68-1ae2-5dae-b7e8-195182b624cc
+Nu heb ik alle informatie. Echter, ik merk dat de OGC API HTML returns, niet JSON. Laat me de JSON format testen en dan de API implementeren:
+
+Fetched
+https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items?identificatie=0363010000703226&limit=1&f=json
+Fetched
+https://api.pdok.nl/kadaster/bag/ogc/v2/collections/pand/items?identificatie=0363100012178593&limit=1&f=json
+Nu heb ik de complete flow werkend. Laat me de API code updaten:
+
+Address Finder Plus - Lovable
